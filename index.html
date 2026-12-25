@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>North Pole night shift</title>
+    <meta content="A pixel-art Christmas game set in a snowy Himalayan town at night. The player walks along a street with a small cat, talks to characters, plays six arcade mini games in the buildings, and earns lights for a big tree that ends in a party. Also: retro 8-bit Christmas arcade, festive walking game."
+          name="claude:search">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Press+Start+2P&display=swap"
+          rel="stylesheet">
+    <!-- numbers only: Pixelify's 2 and 5 look like 8 and S -->
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen&text=0123456789&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<canvas aria-label="The town" id="view"></canvas>
+<main id="ui"></main>
+<div aria-hidden="true" id="wipe"></div>
+
+<script src="config.js"></script>
+<script src="js/px.js"></script>
+<script src="js/scenery.js"></script>
+<script src="js/core.js"></script>
+<!-- one line per job -->
+<script src="js/games/drop.js"></script>
+<script src="js/games/sled.js"></script>
+<script src="js/games/momo.js"></script>
+<script src="js/games/snow.js"></script>
+<script src="js/games/wires.js"></script>
+<script src="js/games/post.js"></script>
+<script src="js/town.js"></script>
+</body>
+</html>

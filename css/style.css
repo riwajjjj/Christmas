@@ -1,0 +1,799 @@
+:root {
+    color-scheme: dark;
+    --u: 4px;
+    --k: #150a22;
+    --paper: #fff3ea;
+    --ink: #33142c;
+    --wine: #8a1a3e;
+    --gold: #ffd75e;
+    --pink: #ffb9d0
+}
+
+* {
+    box-sizing: border-box;
+    min-width: 0;
+    border-radius: 0
+}
+
+html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #0b0b2b;
+    overscroll-behavior: none
+}
+
+body {
+    font: 19px/1.35 Silkscreen, "Pixelify Sans", ui-monospace, monospace;
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: none;
+    font-variant-ligatures: none
+}
+
+#view {
+    position: fixed;
+    left: 0;
+    top: 0;
+    image-rendering: pixelated;
+    touch-action: none;
+    display: block;
+    user-select: none;
+    -webkit-user-select: none
+}
+
+#ui {
+    position: fixed;
+    inset: 0;
+    pointer-events: none
+}
+
+#ui > * {
+    pointer-events: auto
+}
+
+[hidden] {
+    display: none !important
+}
+
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%)
+}
+
+h1, h2, .t, .count, .btn {
+    font-family: "Press Start 2P", monospace;
+    font-weight: 400
+}
+
+h2 {
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 0;
+    color: var(--wine);
+    text-wrap: balance
+}
+
+/* chunky pixel frames, corners cut by one pixel */
+.panel, .box {
+    background: var(--paper);
+    box-shadow: 0 calc(-1 * var(--u)) 0 var(--k), 0 var(--u) 0 var(--k), calc(-1 * var(--u)) 0 0 var(--k), var(--u) 0 0 var(--k), inset 0 0 0 var(--u) var(--pink)
+}
+
+.btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 12px;
+    line-height: 1.5;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 calc(-1 * var(--u)) 0 var(--k), 0 var(--u) 0 var(--k), calc(-1 * var(--u)) 0 0 var(--k), var(--u) 0 0 var(--k), inset 0 calc(-1 * var(--u)) 0 #dcb7bf
+}
+
+.btn.hot {
+    background: var(--gold);
+    box-shadow: 0 calc(-1 * var(--u)) 0 var(--k), 0 var(--u) 0 var(--k), calc(-1 * var(--u)) 0 0 var(--k), var(--u) 0 0 var(--k), inset 0 calc(-1 * var(--u)) 0 #f29a38
+}
+
+.btn:hover {
+    filter: brightness(1.07)
+}
+
+.btn:active {
+    transform: translateY(var(--u))
+}
+
+.btn:focus-visible {
+    outline: var(--u) solid #fff;
+    outline-offset: var(--u)
+}
+
+.pair {
+    display: flex;
+    gap: 18px
+}
+
+.pair .btn {
+    flex: 1
+}
+
+.hud {
+    position: absolute;
+    inset: 0 0 auto;
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    pointer-events: none !important
+}
+
+.hud .btn {
+    pointer-events: auto;
+    font-size: 10px;
+    padding: 6px 10px
+}
+
+.t {
+    color: #fff;
+    font-size: 18px;
+    text-shadow: var(--u) 0 var(--k), calc(-1 * var(--u)) 0 var(--k), 0 var(--u) var(--k), 0 calc(-1 * var(--u)) var(--k)
+}
+
+.t.hot {
+    color: #ff7d92
+}
+
+#clock {
+    margin-left: auto
+}
+
+#pts {
+    color: var(--gold);
+    min-width: 2.2em;
+    text-align: right;
+    margin-right: 4px
+}
+
+.bulb, .lights i {
+    display: inline-block;
+    width: 12px;
+    height: 16px;
+    background: var(--gold);
+    box-shadow: 0 0 0 3px var(--k), inset 3px 3px 0 #fff5c2;
+    margin-right: 9px;
+    vertical-align: -1px
+}
+
+.lights {
+    display: inline-flex;
+    gap: 3px
+}
+
+.lights i {
+    margin: 0 3px;
+    background: #4a4a78;
+    box-shadow: 0 0 0 3px var(--k)
+}
+
+.lights i.on {
+    background: var(--gold);
+    box-shadow: 0 0 0 3px var(--k), inset 3px 3px 0 #fff5c2
+}
+
+.acts {
+    position: absolute;
+    inset: auto 0 max(18px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 0 20px;
+    pointer-events: none !important
+}
+
+.acts .btn {
+    pointer-events: auto
+}
+
+@media (min-width: 560px) {
+    .acts {
+        flex-direction: row;
+        justify-content: center;
+        gap: 22px
+    }
+}
+
+.locker #me {
+    width: 108px;
+    height: 156px;
+    image-rendering: pixelated;
+    display: block;
+    margin: 14px auto 16px
+}
+
+.panel .btn, .hud {
+    font-variant-ligatures: none
+}
+
+.dye {
+    display: grid;
+    grid-template-columns:3.4em repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+    text-align: left
+}
+
+.dye button {
+    height: 40px;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    box-shadow: 0 0 0 3px var(--k)
+}
+
+.dye button[aria-pressed=true] {
+    box-shadow: 0 0 0 3px var(--k), 0 0 0 6px var(--paper), 0 0 0 9px var(--k)
+}
+
+.dye button:focus-visible {
+    outline: 3px solid #cf2d50;
+    outline-offset: 8px
+}
+
+.locker .pair {
+    margin-top: 22px
+}
+
+#wear {
+    margin-bottom: 20px
+}
+
+.letter figure {
+    margin: 22px auto 8px;
+    padding: 12px 12px 0;
+    background: #fff;
+    width: fit-content;
+    max-width: 100%;
+    box-shadow: 0 0 0 var(--u) var(--k), calc(var(--u) * 2) calc(var(--u) * 2) 0 var(--u) #d9b0b8
+}
+
+.letter figure canvas {
+    display: block;
+    max-width: 100%;
+    max-height: 46vh;
+    image-rendering: pixelated
+}
+
+.letter figure.done canvas {
+    image-rendering: auto
+}
+
+.letter figcaption {
+    text-align: center;
+    padding: 8px 0 10px
+}
+
+.start {
+    position: absolute;
+    inset: auto 0 6%;
+    text-align: center;
+    padding: 0 20px
+}
+
+.start .btn {
+    font-size: 14px;
+    padding: 12px 22px;
+    animation: bob 1s steps(2) infinite
+}
+
+.start p {
+    margin: 18px auto 0;
+    max-width: 26em;
+    color: #fff;
+    font-weight: 600;
+    text-shadow: 3px 0 var(--k), -3px 0 var(--k), 0 3px var(--k), 0 -3px var(--k), 2px 2px var(--k), -2px 2px var(--k), 2px -2px var(--k), -2px -2px var(--k)
+}
+
+@keyframes bob {
+    50% {
+        transform: translateY(-4px)
+    }
+}
+
+.mid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    overflow: auto;
+    background: #150a2280
+}
+
+.panel {
+    width: min(100%, 400px);
+    padding: 24px 20px;
+    text-align: center
+}
+
+.panel p {
+    margin: 12px 0 18px
+}
+
+.panel .lights {
+    margin: 14px 0 2px
+}
+
+.panel > .lights i {
+    width: 20px;
+    height: 26px;
+    margin: 0 6px
+}
+
+.panel.wide {
+    width: min(100%, 460px)
+}
+
+.rows {
+    display: grid;
+    gap: 14px;
+    margin: 20px 0 4px
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left
+}
+
+.row .lights {
+    margin: 0;
+    flex: none
+}
+
+.count {
+    font-size: 88px;
+    color: var(--gold);
+    text-shadow: 8px 0 var(--k), -8px 0 var(--k), 0 8px var(--k), 0 -8px var(--k)
+}
+
+.face {
+    width: 72px;
+    height: 72px;
+    image-rendering: pixelated;
+    box-shadow: 0 0 0 var(--u) var(--k);
+    flex: none
+}
+
+.ring .face {
+    width: 108px;
+    height: 108px;
+    margin-bottom: 16px;
+    animation: ring .4s steps(2) infinite
+}
+
+@keyframes ring {
+    50% {
+        transform: translate(4px, -4px)
+    }
+}
+
+.talk {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 18px;
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+    cursor: pointer
+}
+
+.box {
+    position: relative;
+    width: min(100%, 620px);
+    display: flex;
+    gap: 18px;
+    padding: 18px 18px 22px;
+    min-height: 132px
+}
+
+.words {
+    flex: 1
+}
+
+.words b {
+    font: 400 12px "Press Start 2P", monospace;
+    color: var(--wine)
+}
+
+.words p {
+    margin: 8px 0 0
+}
+
+.rest {
+    opacity: 0
+}
+
+.opts {
+    display: grid;
+    gap: 14px;
+    margin-top: 14px
+}
+
+.opts:empty {
+    display: none
+}
+
+.opts .btn {
+    text-align: left
+}
+
+.next {
+    position: absolute;
+    right: 8px;
+    bottom: 4px;
+    width: 44px;
+    height: 36px;
+    border: 0;
+    background: none;
+    color: var(--wine);
+    font-size: 16px;
+    cursor: pointer;
+    animation: bob .8s steps(2) infinite
+}
+
+#stage {
+    position: absolute;
+    inset: 64px 0 0;
+    pointer-events: none !important
+}
+
+#over {
+    position: static !important
+}
+
+#over .mid {
+    pointer-events: auto
+}
+
+.case {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 12px 20px
+}
+
+.card {
+    pointer-events: auto;
+    width: min(100%, 380px);
+    padding: 20px 18px;
+    background: var(--paper);
+    box-shadow: 0 calc(-1 * var(--u)) 0 var(--k), 0 var(--u) 0 var(--k), calc(-1 * var(--u)) 0 0 var(--k), var(--u) 0 0 var(--k), inset 0 0 0 var(--u) var(--pink);
+    touch-action: none;
+    cursor: grab;
+    position: relative;
+    min-height: 236px;
+    display: flex;
+    flex-direction: column
+}
+
+.card header {
+    display: flex;
+    gap: 16px;
+    align-items: center
+}
+
+.card h2 {
+    font-size: 14px
+}
+
+.card p {
+    font-size: 21px;
+    margin: 14px 0
+}
+
+.card .said {
+    margin-top: auto;
+    color: var(--wine);
+    font-weight: 600
+}
+
+.stamp {
+    position: absolute;
+    right: 8px;
+    top: -14px;
+    font: 400 15px "Press Start 2P", monospace;
+    color: #fff;
+    background: #12694c;
+    padding: 9px 10px;
+    box-shadow: 0 0 0 var(--u) var(--k)
+}
+
+.stamp.naughty {
+    background: #cf2d50
+}
+
+.case .pair {
+    pointer-events: auto;
+    width: min(100%, 380px)
+}
+
+.msg {
+    white-space: pre-line
+}
+
+.sig {
+    color: var(--wine);
+    font-weight: 600;
+    text-align: right
+}
+
+dl {
+    display: grid;
+    grid-template-columns:1fr auto;
+    gap: 4px 14px;
+    margin: 0 0 20px;
+    padding-top: 14px;
+    border-top: var(--u) dashed var(--pink)
+}
+
+dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right
+}
+
+/* the finale */
+.skip {
+    position: absolute;
+    right: 14px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    font-size: 10px;
+    opacity: .85
+}
+
+.mid.clear {
+    background: none
+}
+
+.env {
+    border: 0;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    display: grid;
+    justify-items: center;
+    gap: 26px;
+    animation: float 1.6s steps(6) infinite alternate
+}
+
+.env canvas {
+    width: min(78vw, 46vh, 396px);
+    image-rendering: pixelated
+}
+
+.env:focus-visible {
+    outline: 0
+}
+
+.env:focus-visible .btn {
+    outline: var(--u) solid #fff;
+    outline-offset: var(--u)
+}
+
+.env.opening {
+    animation: shake .12s steps(2) 4
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-14px)
+    }
+}
+
+@keyframes shake {
+    50% {
+        transform: translate(6px, -6px)
+    }
+}
+
+.reading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 34px 22px 0;
+    pointer-events: none !important
+}
+
+.letter {
+    pointer-events: auto;
+    position: relative;
+    width: min(100%, 600px);
+    max-height: 62%;
+    overflow: auto;
+    padding: 0 30px 26px;
+    font-size: 21px;
+    line-height: 1.45;
+    cursor: default;
+    scrollbar-width: none;
+    background: var(--paper);
+    box-shadow: 0 calc(-1 * var(--u)) 0 var(--k), 0 var(--u) 0 var(--k), calc(-1 * var(--u)) 0 0 var(--k), var(--u) 0 0 var(--k), 0 0 0 calc(var(--u) * 3) var(--gold), 0 calc(var(--u) * -4) 0 var(--k), 0 calc(var(--u) * 4) 0 var(--k), calc(var(--u) * -4) 0 0 var(--k), calc(var(--u) * 4) 0 0 var(--k);
+    animation: unroll 1.1s steps(16) both
+}
+
+.letter:focus-visible {
+    outline: 0
+}
+
+.trim {
+    height: 14px;
+    margin: 0 -30px;
+    background: repeating-linear-gradient(90deg, #cf2d50 0 18px, #fff 18px 27px, #23a36c 27px 45px, #fff 45px 54px)
+}
+
+.wax {
+    display: block;
+    width: 84px;
+    height: 84px;
+    margin: 16px auto 6px;
+    image-rendering: pixelated;
+    animation: beat 1s steps(3) infinite alternate
+}
+
+@keyframes beat {
+    to {
+        transform: scale(1.09)
+    }
+}
+
+.letter h2 {
+    text-align: center;
+    font-size: 22px;
+    color: #cf2d50
+}
+
+.letter .msg {
+    margin: 22px 0 14px;
+    line-height: 36px;
+    background: linear-gradient(#0000 0 32px, #f3cfd4 32px 34px, #0000 34px) 0 0/100% 36px
+}
+
+.letter .sig {
+    font: 400 18px "Press Start 2P", monospace;
+    color: #cf2d50
+}
+
+.letter dl {
+    font-size: 18px;
+    margin: 22px 0 0
+}
+
+.reading .pair {
+    pointer-events: auto;
+    width: min(100%, 460px)
+}
+
+@keyframes unroll {
+    from {
+        clip-path: inset(50% -20px)
+    }
+    to {
+        clip-path: inset(-20px)
+    }
+}
+
+@media (max-width: 480px) {
+    .letter {
+        font-size: 19px;
+        padding: 0 20px 22px
+    }
+
+    .trim {
+        margin: 0 -20px
+    }
+
+    .letter h2 {
+        font-size: 17px
+    }
+
+    .wax {
+        width: 63px;
+        height: 63px
+    }
+}
+
+@media (max-height: 480px) {
+    .wax {
+        width: 42px;
+        height: 42px;
+        margin: 8px auto 4px
+    }
+
+    .reading {
+        padding-top: 22px;
+        gap: 16px
+    }
+}
+
+#wipe {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    visibility: hidden;
+    background: repeating-linear-gradient(90deg, var(--k) 0 12.5%, #33142c 12.5% 25%)
+}
+
+#wipe.in {
+    visibility: visible;
+    animation: wi .36s steps(8) both
+}
+
+#wipe.out {
+    visibility: visible;
+    animation: wi .36s steps(8) reverse both
+}
+
+@keyframes wi {
+    from {
+        clip-path: inset(0 0 100%)
+    }
+    to {
+        clip-path: inset(0)
+    }
+}
+
+@media (min-aspect-ratio: 1/1) {
+    .talk {
+        align-items: flex-start;
+        padding-top: 28px
+    }
+}
+
+@media (max-width: 480px) {
+    .face {
+        width: 54px;
+        height: 54px
+    }
+
+    .box {
+        gap: 14px;
+        padding: 16px 14px 22px
+    }
+
+    .btn {
+        font-size: 11px
+    }
+
+    .hud .btn {
+        font-size: 9px
+    }
+
+    .t {
+        font-size: 15px
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important
+    }
+}
